@@ -71,8 +71,8 @@ ROOT_TIER1_FILES = (
     "interface.json",
     "runtime-manifest.json",
     "maafw/integrity.json",
-    "MaaPetit.sh",
-    "maapetitd.sh",
+    "Endfield.sh",
+    "endfieldd.sh",
     "ai/mcp_server.py",
 )
 
@@ -232,11 +232,11 @@ def _validate_strict_manifest(
     for req_dir in ("tasks/", "options/", "resource/pipeline/"):
         if not any(rel.startswith(req_dir) for rel in tier1):
             missing_reasons.append(f"no files found under '{req_dir}'")
-    if platform.startswith("windows") and "MaaPetit.exe" not in tier2:
-        missing_reasons.append("missing required Windows executable 'MaaPetit.exe' in tier2")
-    elif platform.startswith("linux") and "MaaPetit" not in tier2:
+    if platform.startswith("windows") and "Endfield.exe" not in tier2:
+        missing_reasons.append("missing required Windows executable 'Endfield.exe' in tier2")
+    elif platform.startswith("linux") and "Endfield" not in tier2:
         missing_reasons.append("missing required Linux executable 'MaaPetit' in tier2")
-    # Note: on macOS, Contents/MacOS/MaaPetit sits outside Contents/Resources/runtime
+    # Note: on macOS, Contents/MacOS/Endfield sits outside Contents/Resources/runtime
     # and is sealed by Apple bundle codesign + notarization instead of this manifest.
     if missing_reasons:
         raise ValueError(
@@ -740,7 +740,7 @@ def generate_and_sign(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate and sign MaaPetit integrity manifest")
+    parser = argparse.ArgumentParser(description="Generate and sign Endfield integrity manifest")
     parser.add_argument("--root", type=Path, required=True, help="Release runtime root directory")
     parser.add_argument("--platform", required=True, help="Target platform (e.g. windows-x86_64)")
     parser.add_argument("--version", required=True, help="Project version")
