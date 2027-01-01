@@ -131,7 +131,7 @@ export function UpdateSection({ mode = 'full' }: { mode?: 'full' | 'update' | 'n
   const translations = interfaceTranslations[langKey];
 
   const projectName =
-    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'MXU';
+    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'Endfield';
   const hasMirrorChyan = !!projectInterface?.mirrorchyan_rid;
   const isDesktop = isTauri();
   const cdkConfigured = credentialStatus?.cdkConfigured ?? mirrorChyanSettings.cdkConfigured ?? false;

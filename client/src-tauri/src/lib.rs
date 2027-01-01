@@ -280,7 +280,7 @@ pub fn run() {
                     #[allow(unused_mut)]
                     let mut targets = vec![Target::new(TargetKind::Folder {
                         path: logs_dir,
-                        file_name: Some("mxu-tauri".into()),
+                        file_name: Some("endfield-tauri".into()),
                     })];
                     // debug 构建额外输出到标准流便于开发调试
                     #[cfg(debug_assertions)]
@@ -330,7 +330,7 @@ pub fn run() {
                     if !runtime::is_autostart() {
                         use winsafe::{co::MB, prelude::*, HWND};
                         let _ = HWND::NULL.MessageBox(
-                            "此目录已有 Endfield 服务在运行。请先退出 maapetitd 或其他正在使用此目录的实例，再打开桌面端。\n\nAnother Endfield host is using this directory. Stop it before opening the desktop app.",
+                            "此目录已有 Endfield 服务在运行。请先退出 endfieldd 或其他正在使用此目录的实例，再打开桌面端。\n\nAnother Endfield host is using this directory. Stop it before opening the desktop app.",
                             "Endfield",
                             MB::OK | MB::ICONWARNING,
                         );

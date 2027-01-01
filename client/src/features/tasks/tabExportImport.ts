@@ -345,7 +345,7 @@ export async function buildTabConfigExportText(
   const tabNameEncoded = encodeURIComponent(instance.name);
 
   const dataLine = `${projectName}://${PROTOCOL_SEGMENT}/${CURRENT_VERSION}/${tabNameEncoded}/${base64}`;
-  const hintLine = hint ?? `[MXU] ${projectName} · ${instance.name}`;
+  const hintLine = hint ?? `[Endfield] ${projectName} · ${instance.name}`;
   return footer ? `${hintLine}\n${dataLine}\n${footer}` : `${hintLine}\n${dataLine}`;
 }
 

@@ -61,7 +61,7 @@ export function AboutSection() {
   const translations = interfaceTranslations[langKey];
 
   const projectName =
-    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'MXU';
+    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'Endfield';
   const officialRepositoryUrl = 'https://github.com/architect9331/MaaPetit';
   const repositoryUrl = projectInterface?.github || officialRepositoryUrl;
   const docsCenterUrl = buildDocsUrl('', language);

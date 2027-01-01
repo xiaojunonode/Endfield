@@ -6,7 +6,7 @@ authors = ["MaaPetit contributors"]
 edition = "2021"
 
 [[bin]]
-name = "maapetitd"
+name = "endfieldd"
 path = "src/main.rs"
 
 [dependencies]

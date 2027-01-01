@@ -2675,7 +2675,7 @@ export default {
     linuxIncompleteDescription:
       '未在程序目录找到 MaaFramework 动态库（maafw/libMaaFramework.so）。请重新下载并完整解压 Linux 发行包，或将 Linux 版 MaaFramework 动态库放入 maafw 目录后重试。',
     packageGuideTitle: '请认准正确的文件名：',
-    packageFullLine: '✅ 完整包：MaaPetit-vX.X.X-win-x86_64.zip（首次或重装请下这个）',
+    packageFullLine: '✅ 完整包：Endfield-vX.X.X-win-x86_64.zip（首次或重装请下这个）',
     packagePatchLine: '❌ 增量包：*-from-v*.patch.zip（仅供软件内自动更新，无需手动下载）',
     patchOverlayToast:
       '检测到目录残留增量包文件（changes.json），请使用软件内自动更新或下载完整包覆盖，避免文件错乱。',

@@ -34,7 +34,7 @@ const MAINTENANCE_FLAGS: &[&str] = &[
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "MaaPetit",
+    name = "Endfield",
     about = "Endfield maintenance CLI (uninstall cleanup & credential management)"
 )]
 struct MaintenanceCli {

@@ -1,4 +1,4 @@
-//! 无头守护进程日志器：同时输出到 `stderr` 与 `{data_dir}/debug/maapetitd.log`。
+//! 无头守护进程日志器：同时输出到 `stderr` 与 `{data_dir}/debug/endfieldd.log`。
 //!
 //! 仅依赖 `log` 与 `chrono`（均已在 workspace `Cargo.lock` 中），不引入额外日志框架依赖。
 
@@ -25,7 +25,7 @@ impl DaemonLogger {
             Ok(f) => Some(Mutex::new(f)),
             Err(err) => {
                 eprintln!(
-                    "maapetitd: warning: failed to open log file {}: {err}",
+                    "endfieldd: warning: failed to open log file {}: {err}",
                     log_path.display()
                 );
                 None
@@ -93,14 +93,14 @@ fn open_log_file(log_path: &Path) -> std::io::Result<File> {
 pub fn init(log_path: &Path, level: log::LevelFilter) {
     let logger = DaemonLogger::new(log_path, level);
     if LOGGER.set(logger).is_err() {
-        eprintln!("maapetitd: warning: logger already initialized");
+        eprintln!("endfieldd: warning: logger already initialized");
         return;
     }
     if let Some(installed) = LOGGER.get() {
         match log::set_logger(installed) {
             Ok(()) => log::set_max_level(level),
             Err(err) => {
-                eprintln!("maapetitd: warning: failed to install logger: {err}");
+                eprintln!("endfieldd: warning: failed to install logger: {err}");
             }
         }
     }
@@ -114,12 +114,12 @@ mod tests {
     #[test]
     fn daemon_logger_creates_parent_dir_and_appends_formatted_lines() {
         let unique = format!(
-            "maapetitd-logger-test-{}-{}",
+            "endfieldd-logger-test-{}-{}",
             std::process::id(),
             chrono::Local::now().timestamp_nanos_opt().unwrap_or_default()
         );
         let root = std::env::temp_dir().join(unique);
-        let log_path = root.join("debug").join("maapetitd.log");
+        let log_path = root.join("debug").join("endfieldd.log");
 
         let logger = DaemonLogger::new(&log_path, log::LevelFilter::Info);
         assert!(logger.enabled(&log::Metadata::builder().level(log::Level::Info).build()));
@@ -129,14 +129,14 @@ mod tests {
             &log::Record::builder()
                 .args(format_args!("daemon started on port {}", 19876))
                 .level(log::Level::Info)
-                .target("maapetitd")
+                .target("endfieldd")
                 .build(),
             false,
         );
         logger.flush();
 
         let contents = fs::read_to_string(&log_path).expect("log file should be readable");
-        assert!(contents.contains("[INFO][maapetitd] daemon started on port 19876"));
+        assert!(contents.contains("[INFO][endfieldd] daemon started on port 19876"));
 
         let _ = fs::remove_dir_all(&root);
     }

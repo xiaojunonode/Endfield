@@ -237,36 +237,36 @@ def package(runtime, executable, output, *, identity="-", notary_profile=None, s
         raise ValueError("Build the native release client before packaging")
     verify_runtime(runtime)
     output = release.build_output(output)
-    app = output/"MaaPetit.app"
+    app = output/"Endfield.app"
     resources = app/"Contents/Resources"
     resources.mkdir(parents=True)
     shutil.copytree(runtime, resources/"runtime", symlinks=True, ignore=release.runtime_ignored)
     (app/"Contents/MacOS").mkdir()
-    shutil.copy2(executable, app/"Contents/MacOS/MaaPetit")
+    shutil.copy2(executable, app/"Contents/MacOS/Endfield")
     config = release.read_json(ROOT/"client/src-tauri/tauri.conf.json")
     bundle_version = release.expected_client_version(ROOT).split("-")[0]
-    info = {"CFBundleName": "MaaPetit", "CFBundleDisplayName": "MaaPetit",
-            "CFBundleIdentifier": config["identifier"], "CFBundleExecutable": "MaaPetit",
+    info = {"CFBundleName": "Endfield", "CFBundleDisplayName": "Endfield",
+            "CFBundleIdentifier": config["identifier"], "CFBundleExecutable": "Endfield",
             "CFBundlePackageType": "APPL", "CFBundleShortVersionString": bundle_version,
-            "CFBundleVersion": bundle_version, "CFBundleIconFile": "MaaPetit.icns",
+            "CFBundleVersion": bundle_version, "CFBundleIconFile": "Endfield.icns",
             "LSMinimumSystemVersion": "14.0", "NSHighResolutionCapable": True,
             "NSPrincipalClass": "NSApplication", "NSSupportsAutomaticGraphicsSwitching": True}
     info.update(plistlib.loads((ROOT/"client/src-tauri/Info.macos.plist").read_bytes()))
     (app/"Contents/Info.plist").write_bytes(plistlib.dumps(info))
-    iconset = output/"MaaPetit.iconset"
+    iconset = output/"Endfield.iconset"
     iconset.mkdir()
     icon = ROOT/"client/src-tauri/icons/icon.png"
     for size in (16, 32, 128, 256, 512):
         for scale in (1, 2):
             name = f"icon_{size}x{size}{'@2x' if scale == 2 else ''}.png"
             subprocess.run(["sips", "-z", str(size*scale), str(size*scale), str(icon), "--out", str(iconset/name)], check=True, capture_output=True)
-    subprocess.run(["iconutil", "-c", "icns", str(iconset), "-o", str(resources/"MaaPetit.icns")], check=True)
+    subprocess.run(["iconutil", "-c", "icns", str(iconset), "-o", str(resources/"Endfield.icns")], check=True)
     shutil.rmtree(iconset)
     release.collect_dependency_licenses(resources/"runtime")
     # Sign libraries and Python before sealing the outer bundle. No --deep signing.
     for path in sorted(app.rglob("*"), key=lambda p: len(p.parts), reverse=True):
         if is_macho(path):
-            sign(path, identity, executable=path.name in {"MaaPetit", "python3.12"}, self_signed=self_signed)
+            sign(path, identity, executable=path.name in {"Endfield", "python3.12"}, self_signed=self_signed)
     installed = resources/"runtime"
     update_records(installed/"python/lib/python3.12/site-packages")
     manifest_path = installed/"runtime-manifest.json"
@@ -275,7 +275,7 @@ def package(runtime, executable, output, *, identity="-", notary_profile=None, s
         patch["sha256"] = release.sha256(installed/patch["file"])
     manifest_path.write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
     integrity(resources/"runtime")
-    # Contents/MacOS/MaaPetit sits outside Contents/Resources/runtime and is sealed
+    # Contents/MacOS/Endfield sits outside Contents/Resources/runtime and is sealed
     # by Apple bundle codesign + notarization right after manifest signing.
     _build_dir = str(ROOT / "build")
     if _build_dir not in sys.path:
@@ -292,7 +292,7 @@ def package(runtime, executable, output, *, identity="-", notary_profile=None, s
     verify_runtime(resources/"runtime")
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
     version = release.read_json(ROOT/"interface.json")["version"]
-    stem = f"MaaPetit-v{version}-macos-aarch64"
+    stem = f"Endfield-v{version}-macos-aarch64"
     archive = output/(stem+".zip")
     subprocess.run(["ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", str(app), str(archive)], check=True)
     if notary_profile:
@@ -307,7 +307,7 @@ def package(runtime, executable, output, *, identity="-", notary_profile=None, s
     shutil.copytree(app, dmg_source/app.name, symlinks=True)
     (dmg_source/"Applications").symlink_to("/Applications")
     dmg = output/(stem+".dmg")
-    subprocess.run(["hdiutil", "create", "-volname", "MaaPetit", "-srcfolder", str(dmg_source), "-format", "UDZO", str(dmg)], check=True)
+    subprocess.run(["hdiutil", "create", "-volname", "Endfield", "-srcfolder", str(dmg_source), "-format", "UDZO", str(dmg)], check=True)
     if identity != "-":
         sign(dmg, identity, self_signed=self_signed)
     if notary_profile:
@@ -331,7 +331,7 @@ def main():
     verify.add_argument("--runtime", type=Path, required=True)
     pack = sub.add_parser("package")
     pack.add_argument("--runtime", type=Path, default=ROOT/".build/macos/runtime")
-    pack.add_argument("--executable", type=Path, default=ROOT/"client/src-tauri/target/release/mxu")
+    pack.add_argument("--executable", type=Path, default=ROOT/"client/src-tauri/target/release/endfield")
     pack.add_argument("--output", type=Path, default=ROOT/"artifacts/macos")
     pack.add_argument("--identity", default=os.environ.get("MAAPETIT_SIGNING_IDENTITY") or "-")
     pack.add_argument("--notary-profile", default=os.environ.get("MAAPETIT_NOTARY_PROFILE"))

@@ -42,7 +42,7 @@ fn select_in(
     // 并行运行的安装实例需要独立的数据目录，避免争用同一份浏览器配置。
     let key = maapetit_core::single_instance::directory_key(&resolved);
     let fallback = local_app_data
-        .join("MaaPetit")
+        .join("Endfield")
         .join("WebView2")
         .join(key)
         .join("webview_data");

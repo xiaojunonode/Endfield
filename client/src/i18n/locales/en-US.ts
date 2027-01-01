@@ -2706,7 +2706,7 @@ export default {
     linuxIncompleteDescription:
       'MaaFramework library (maafw/libMaaFramework.so) was not found in the application directory. Re-extract the full Linux release archive or place the Linux MaaFramework libraries in the maafw directory and retry.',
     packageGuideTitle: 'Choose the right download file:',
-    packageFullLine: '✅ Full package: MaaPetit-vX.X.X-win-x86_64.zip (use this for fresh install)',
+    packageFullLine: '✅ Full package: Endfield-vX.X.X-win-x86_64.zip (use this for fresh install)',
     packagePatchLine: '❌ Patch file: *-from-v*.patch.zip (for built-in auto-updater only)',
     patchOverlayToast:
       'Leftover incremental patch file (changes.json) detected. Use the built-in updater or extract a full package to avoid mismatched files.',

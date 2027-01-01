@@ -70,7 +70,7 @@ async fn prepare(
     let exe = std::env::current_exe()
         .and_then(|p| p.canonicalize())
         .map_err(|e| e.to_string())?;
-    if !exe.ends_with("MaaPetit.app/Contents/MacOS/MaaPetit")
+    if !exe.ends_with("Endfield.app/Contents/MacOS/Endfield")
         || exe.starts_with("/Volumes")
         || exe
             .components()

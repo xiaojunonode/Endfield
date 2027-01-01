@@ -1,4 +1,4 @@
-//! `maapetitd` — 无 Tauri 依赖的 MaaPetit 无头守护进程入口。
+//! `endfieldd` — 无 Tauri 依赖的 MaaPetit 无头守护进程入口。
 //!
 //! 职责：
 //! - 解析命令行参数与本地配置文件，决议运行目录和 HTTP/WS 服务器设置；
@@ -49,9 +49,9 @@ impl From<LogLevel> for log::LevelFilter {
     }
 }
 
-/// `maapetitd` 命令行参数定义。
+/// `endfieldd` 命令行参数定义。
 #[derive(Parser, Debug)]
-#[command(name = "maapetitd", version, about = "Endfield headless daemon")]
+#[command(name = "endfieldd", version, about = "Endfield headless daemon")]
 struct Cli {
     /// Project base directory containing `interface.json`
     #[arg(long, value_name = "PATH")]
@@ -251,7 +251,7 @@ fn run(cli: &Cli, dirs: &RuntimeDirs) -> Result<(), String> {
     maapetit_platform::set_user_agent_runtime("Headless");
 
     log::info!(
-        "Starting maapetitd {} (base_dir={}, data_dir={})",
+        "Starting endfieldd {} (base_dir={}, data_dir={})",
         env!("CARGO_PKG_VERSION"),
         dirs.base_dir.display(),
         dirs.data_dir.display()
@@ -316,7 +316,7 @@ fn run(cli: &Cli, dirs: &RuntimeDirs) -> Result<(), String> {
     if restart {
         let executable = dirs
             .base_dir
-            .join(format!("maapetitd{}", std::env::consts::EXE_SUFFIX));
+            .join(format!("endfieldd{}", std::env::consts::EXE_SUFFIX));
         std::process::Command::new(executable)
             .args(std::env::args_os().skip(1))
             .spawn()
@@ -342,18 +342,18 @@ fn main() -> ExitCode {
     ) {
         Ok(dirs) => dirs,
         Err(err) => {
-            eprintln!("maapetitd: failed to resolve directories: {err}");
+            eprintln!("endfieldd: failed to resolve directories: {err}");
             return ExitCode::FAILURE;
         }
     };
 
-    let log_path = dirs.data_dir.join("debug").join("maapetitd.log");
+    let log_path = dirs.data_dir.join("debug").join("endfieldd.log");
     logger::init(&log_path, cli.log_level.into());
 
     let code = match run(&cli, &dirs) {
         Ok(()) => ExitCode::SUCCESS,
         Err(err) => {
-            log::error!("maapetitd exited with error: {err}");
+            log::error!("endfieldd exited with error: {err}");
             ExitCode::FAILURE
         }
     };
@@ -390,7 +390,7 @@ mod tests {
 
     #[test]
     fn resolve_web_settings_uses_defaults_when_cli_and_config_empty() {
-        let cli = parse_cli(&["maapetitd"]);
+        let cli = parse_cli(&["endfieldd"]);
         let resolved = resolve_web_settings(&cli, &json!({}));
 
         assert_eq!(
@@ -407,7 +407,7 @@ mod tests {
 
     #[test]
     fn resolve_web_settings_reads_config_values_and_ignores_desktop_web_disabled_flag() {
-        let cli = parse_cli(&["maapetitd"]);
+        let cli = parse_cli(&["endfieldd"]);
         let config = json!({
             "settings": {
                 "webServerEnabled": false,
@@ -431,7 +431,7 @@ mod tests {
 
     #[test]
     fn resolve_web_settings_prefers_cli_overrides_over_config() {
-        let cli = parse_cli(&["maapetitd", "--port", "19876", "--allow-lan", "--no-web"]);
+        let cli = parse_cli(&["endfieldd", "--port", "19876", "--allow-lan", "--no-web"]);
         let config = json!({
             "settings": {
                 "webServerPort": 18080,
@@ -454,7 +454,7 @@ mod tests {
 
     #[test]
     fn resolve_web_settings_rejects_invalid_config_ports() {
-        let cli = parse_cli(&["maapetitd"]);
+        let cli = parse_cli(&["endfieldd"]);
 
         for invalid in [json!(0), json!(70000), json!(-1), json!("12701")] {
             let config = json!({ "settings": { "webServerPort": invalid } });
@@ -465,9 +465,9 @@ mod tests {
 
     #[test]
     fn cli_rejects_zero_port_and_parses_log_levels() {
-        assert!(Cli::try_parse_from(["maapetitd", "--port", "0"]).is_err());
+        assert!(Cli::try_parse_from(["endfieldd", "--port", "0"]).is_err());
 
-        let cli = parse_cli(&["maapetitd", "--log-level", "debug"]);
+        let cli = parse_cli(&["endfieldd", "--log-level", "debug"]);
         assert_eq!(
             log::LevelFilter::from(cli.log_level),
             log::LevelFilter::Debug

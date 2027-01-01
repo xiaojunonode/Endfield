@@ -2707,7 +2707,7 @@ export default {
     linuxIncompleteDescription:
       'アプリケーションディレクトリに MaaFramework ライブラリ（maafw/libMaaFramework.so）が見つかりません。Linux 版フルパッケージを再解凍するか、Linux 版 MaaFramework ライブラリを maafw ディレクトリに配置してから再試行してください。',
     packageGuideTitle: '正しいファイル名をご確認ください：',
-    packageFullLine: '✅ フルパッケージ：MaaPetit-vX.X.X-win-x86_64.zip',
+    packageFullLine: '✅ フルパッケージ：Endfield-vX.X.X-win-x86_64.zip',
     packagePatchLine: '❌ 差分パッチ：*-from-v*.patch.zip（アプリ内自動更新専用）',
     patchOverlayToast:
       '差分パッチのファイル（changes.json）が残っています。ファイル不整合を防ぐため、アプリ内自動更新またはフルパッケージでの上書きを推奨します。',

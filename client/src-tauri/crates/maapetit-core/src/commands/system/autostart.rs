@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// 自启动计划任务名最大字符数（含 `MXU-` 前缀），远低于 Windows 任务目录路径上限并防止滥用。
+/// 自启动计划任务名最大字符数（含 `Endfield-` 前缀），远低于 Windows 任务目录路径上限并防止滥用。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) const MAX_AUTOSTART_TASK_NAME_CHARS: usize = 128;
 
@@ -40,13 +40,13 @@ pub(super) fn validate_autostart_task_name(name: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// 统一生成并校验自启动计划任务名：空或纯空格后缀回退 `"MXU"`，否则 `"MXU-<trimmed>"`。
+/// 统一生成并校验自启动计划任务名：空或纯空格后缀回退 `"Endfield"`，否则 `"Endfield-<trimmed>"`。
 ///
-/// 在 trim 前先拦截空字节、控制字符与超长后缀，避免 `"\n"` / `"\0"` 等输入静默回退为 `"MXU"`。
+/// 在 trim 前先拦截空字节、控制字符与超长后缀，避免 `"\n"` / `"\0"` 等输入静默回退为 `"Endfield"`。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn autostart_task_name(suffix: Option<&str>) -> Result<String, String> {
     let candidate = match suffix {
-        None => "MXU".to_string(),
+        None => "Endfield".to_string(),
         Some(raw) => {
             if raw.chars().any(char::is_control) {
                 return Err("自启动任务名后缀不能包含空字节或控制字符".to_string());
@@ -58,9 +58,9 @@ pub(super) fn autostart_task_name(suffix: Option<&str>) -> Result<String, String
             }
             let trimmed = raw.trim();
             if trimmed.is_empty() {
-                "MXU".to_string()
+                "Endfield".to_string()
             } else {
-                format!("MXU-{trimmed}")
+                format!("Endfield-{trimmed}")
             }
         }
     };
@@ -100,7 +100,7 @@ fn schtasks_executable() -> PathBuf {
     PathBuf::from("schtasks.exe")
 }
 
-/// 判断注册表 Run 值名或计划任务名是否属于 MXU 命名空间（`MXU` 或 `MXU-*`，大小写不敏感）。
+/// 判断注册表 Run 值名或计划任务名是否属于 Endfield 命名空间（`Endfield` 或 `Endfield-*`，大小写不敏感）。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn is_mxu_autostart_name(name: &str) -> bool {
     let lower = name.trim().to_ascii_lowercase();
@@ -291,14 +291,14 @@ pub(super) struct TaskMigrationSnapshot {
     pub(super) target_exe_missing_on_disk: bool,
 }
 
-/// 判断是否应将旧版 `MXU` 任务迁移至 `MXU-<project>`（防便携版劫持健康主安装）。
+/// 判断是否应将旧版 `Endfield` 任务迁移至 `Endfield-<project>`（防便携版劫持健康主安装）。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn should_migrate_legacy_mxu_task(
     target_name: &str,
     legacy: Option<&TaskMigrationSnapshot>,
     target: Option<&TaskMigrationSnapshot>,
 ) -> bool {
-    if target_name == "MXU" {
+    if target_name == "Endfield" {
         return false;
     }
     let Some(legacy) = legacy else {
@@ -331,7 +331,7 @@ pub(super) fn should_refresh_target_task(target: Option<&TaskMigrationSnapshot>)
     target.points_to_current_exe && !(target.has_interactive && target.has_delay_30s)
 }
 
-/// 自动迁移旧版注册表自启动与旧版 `MXU` 计划任务到 `MXU-<project>`。
+/// 自动迁移旧版注册表自启动与旧版 `Endfield` 计划任务到 `Endfield-<project>`。
 ///
 /// 整体计划任务操作均在管理员权限下执行，且严格校验目标路径归属，防止便携版劫持主安装自启任务。
 #[cfg(windows)]
@@ -367,8 +367,8 @@ pub fn migrate_legacy_autostart(project_name: Option<&str>) {
         let _ = cleanup_hkcu_run_keys_for_install_dir(&current_dir_str);
     }
 
-    let legacy_snapshot = inspect_schtask_snapshot("MXU", &current_exe, current_dir);
-    let target_snapshot = if target_name == "MXU" {
+    let legacy_snapshot = inspect_schtask_snapshot("Endfield", &current_exe, current_dir);
+    let target_snapshot = if target_name == "Endfield" {
         legacy_snapshot.clone()
     } else {
         inspect_schtask_snapshot(&target_name, &current_exe, current_dir)
@@ -382,12 +382,12 @@ pub fn migrate_legacy_autostart(project_name: Option<&str>) {
         match create_schtask_autostart(project_name) {
             Ok(()) => {
                 let _ = std::process::Command::new(schtasks_executable())
-                    .args(["/delete", "/tn", "MXU", "/f"])
+                    .args(["/delete", "/tn", "Endfield", "/f"])
                     .creation_flags(CREATE_NO_WINDOW)
                     .output();
             }
             Err(err) => {
-                warn!("迁移旧版 MXU 计划任务至 {} 失败: {}", target_name, err);
+                warn!("迁移旧版 Endfield 计划任务至 {} 失败: {}", target_name, err);
             }
         }
         return;
@@ -437,7 +437,7 @@ fn remove_legacy_registry_autostart() {
     );
 
     if let Ok(key) = key_result {
-        for name in &["mxu", "MXU"] {
+        for name in &["mxu", "Endfield"] {
             let _ = key.RegDeleteValue(Some(name));
         }
     }
@@ -457,7 +457,7 @@ fn has_owned_legacy_registry_autostart(install_dir: &str) -> bool {
         return false;
     };
 
-    ["mxu", "MXU"]
+    ["mxu", "Endfield"]
         .iter()
         .any(|name| match key.RegQueryValueEx(Some(name)) {
             Ok(RegistryValue::Sz(cmd)) | Ok(RegistryValue::ExpandSz(cmd)) => {
@@ -480,7 +480,7 @@ fn has_legacy_registry_autostart() -> bool {
         KEY::QUERY_VALUE,
     );
     if let Ok(key) = key_result {
-        ["mxu", "MXU"]
+        ["mxu", "Endfield"]
             .iter()
             .any(|name| key.RegQueryValueEx(Some(name)).is_ok())
     } else {

@@ -105,7 +105,7 @@ export function BadPathModal({ show, type }: BadPathModalProps) {
               {t('badPath.packageGuideTitle', '请认准正确的文件名：')}
             </p>
             <p className="text-text-secondary">
-              {t('badPath.packageFullLine', '✅ 完整包：MaaPetit-vX.X.X-win-x86_64.zip（首次或重装请下这个）')}
+              {t('badPath.packageFullLine', '✅ 完整包：Endfield-vX.X.X-win-x86_64.zip（首次或重装请下这个）')}
             </p>
             <p className="text-text-muted">
               {t('badPath.packagePatchLine', '❌ 增量包：*-from-v*.patch.zip（仅供软件内自动更新，无需手动下载）')}

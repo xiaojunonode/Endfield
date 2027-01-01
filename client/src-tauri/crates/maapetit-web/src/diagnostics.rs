@@ -35,7 +35,7 @@ async fn clean(state: WebState, confirmed: bool, cache: bool) -> Result<Json<Val
                 .await
                 .map(|report| json!(report))
         } else {
-            maapetit_core::clear_log_files(&state.maa_state, Some("maapetitd.log".into()), true)
+            maapetit_core::clear_log_files(&state.maa_state, Some("endfieldd.log".into()), true)
                 .map(|count| json!(count))
         };
         let _ = maapetit_maa::end_update_install(&state.maa_state);

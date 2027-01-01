@@ -20,8 +20,8 @@ impl Offer {
 /// A deployment with a separate project directory cannot upgrade its host executable this way.
 fn supported(base: &Path) -> bool {
     cfg!(all(windows, target_arch = "x86_64"))
-        && base.join("maapetitd.exe").is_file()
-        && base.join("MaaPetit.exe").is_file()
+        && base.join("endfieldd.exe").is_file()
+        && base.join("Endfield.exe").is_file()
         && std::env::current_exe()
             .and_then(|p| p.canonicalize())
             .is_ok_and(|p| p.parent() == base.canonicalize().ok().as_deref())
@@ -157,7 +157,7 @@ pub async fn install(state: &AppConfigState, version: &str) -> Result<(), String
             result.actual_save_path,
             extracted.to_string_lossy().into_owned(),
         )?;
-        for required in ["MaaPetit.exe", "maapetitd.exe", "interface.json"] {
+        for required in ["Endfield.exe", "endfieldd.exe", "interface.json"] {
             if !extracted.join(required).is_file() {
                 return Err("Incomplete portable package".into());
             }

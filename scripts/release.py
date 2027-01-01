@@ -182,7 +182,7 @@ def download(artifact: dict[str, str]) -> Path:
     for attempt in range(3):
         try:
             print(f"Downloading {artifact['name']}", flush=True)
-            request = urllib.request.Request(artifact["url"], headers={"User-Agent": "MaaPetit-build"})
+            request = urllib.request.Request(artifact["url"], headers={"User-Agent": "Endfield-build"})
             with urllib.request.urlopen(request, timeout=180) as response, temporary.open("wb") as out:
                 shutil.copyfileobj(response, out)
             if sha256(temporary) != artifact["sha256"]:
@@ -518,7 +518,7 @@ def collect_dependency_licenses(output: Path):
     print(f"Preserved license files for {len(index)} installed JS/Rust dependencies.", flush=True)
 
 
-# Repo files outside client/ embedded into mxu.exe at build time, by Rust's include_str!() or with its pages.
+# Repo files outside client/ embedded into endfield.exe at build time, by Rust's include_str!() or with its pages.
 CLIENT_EMBEDDED_INPUTS = (
     "build/resource-packs/living-icons.json",
     "build/update-mirrors.json",
@@ -579,10 +579,10 @@ def client_embedded_input_hashes() -> dict[str, str]:
 
 def validate_client_cache(cache_dir: Path) -> tuple[Path, Path]:
     cache_dir = cache_dir.resolve()
-    exe_path = cache_dir / "mxu.exe"
+    exe_path = cache_dir / "endfield.exe"
     licenses_dir = cache_dir / "licenses/dependencies"
     meta_path = cache_dir / "meta.json"
-    for required in (exe_path, cache_dir / "maapetitd.exe", licenses_dir / "index.json", meta_path):
+    for required in (exe_path, cache_dir / "endfieldd.exe", licenses_dir / "index.json", meta_path):
         if not required.is_file():
             raise ValueError(f"Client cache missing {required.name}: {required}")
     meta = read_json(meta_path)
@@ -599,8 +599,8 @@ def save_client_cache(cache_dir: Path, executable: Path, licenses_dir: Path) -> 
     if cache_dir.exists():
         shutil.rmtree(cache_dir)
     cache_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(executable, cache_dir / "mxu.exe")
-    shutil.copy2(executable.with_name("maapetitd.exe"), cache_dir / "maapetitd.exe")
+    shutil.copy2(executable, cache_dir / "endfield.exe")
+    shutil.copy2(executable.with_name("endfieldd.exe"), cache_dir / "endfieldd.exe")
     shutil.copytree(licenses_dir, cache_dir / "licenses/dependencies")
     meta = {
         "client_version": expected_client_version(),
@@ -657,7 +657,7 @@ def resolve_installer_project(stage_dir: Path, project: str | None = None) -> st
         ord(c) < 32 or ord(c) == 127 or c in {'"', "'", "`", "\\"} for c in candidate
     ):
         raise ValueError(f"Invalid installer project name: {candidate!r}")
-    return candidate.strip() if isinstance(candidate, str) and candidate.strip() else "MaaPetit"
+    return candidate.strip() if isinstance(candidate, str) and candidate.strip() else "Endfield"
 
 
 class InstallerIncludes(NamedTuple):
@@ -732,8 +732,8 @@ def build_installer(stage_dir: Path, version: str, output_exe: Path, *,
     if not re_version(version):
         raise ValueError("Invalid installer version")
     stage_dir = stage_dir.resolve()
-    if not (stage_dir / "MaaPetit.exe").is_file():
-        raise ValueError("Installer input must contain MaaPetit.exe at its root")
+    if not (stage_dir / "Endfield.exe").is_file():
+        raise ValueError("Installer input must contain Endfield.exe at its root")
     app_project = resolve_installer_project(stage_dir, project)
     output_exe = output_exe.resolve()
     output_exe.parent.mkdir(parents=True, exist_ok=True)
@@ -772,15 +772,15 @@ def installer_from_input(input_path: Path, output: Path | None = None) -> Path:
                     if relative.is_absolute() or ".." in relative.parts or any(":" in p for p in relative.parts):
                         raise ValueError("Unsafe installer ZIP path")
                     archive.extract(entry, stage)
-            if not (stage / "MaaPetit.exe").is_file():
-                roots = [p.parent for p in stage.glob("*/MaaPetit.exe")]
+            if not (stage / "Endfield.exe").is_file():
+                roots = [p.parent for p in stage.glob("*/Endfield.exe")]
                 if len(roots) != 1:
-                    raise ValueError("ZIP must contain one MaaPetit runtime")
+                    raise ValueError("ZIP must contain one Endfield runtime")
                 stage = roots[0]
         else:
             raise ValueError("Installer --input must be a portable ZIP or runtime directory")
         version = read_json(stage / "interface.json")["version"]
-        return build_installer(stage, version, output or ROOT / "artifacts" / f"MaaPetit-v{version}-win-x86_64-setup.exe")
+        return build_installer(stage, version, output or ROOT / "artifacts" / f"Endfield-v{version}-win-x86_64-setup.exe")
 
 
 def package(executable: Path, *, client_cache: Path | None = None, save_cache: Path | None = None,
@@ -802,8 +802,8 @@ def package(executable: Path, *, client_cache: Path | None = None, save_cache: P
     stage = ROOT / ".build/staging" / uuid.uuid4().hex
     try:
         stage = prepare(stage, verify=False)
-        shutil.copy2(executable, stage / "MaaPetit.exe")
-        shutil.copy2(executable.with_name("maapetitd.exe"), stage / "maapetitd.exe")
+        shutil.copy2(executable, stage / "Endfield.exe")
+        shutil.copy2(executable.with_name("endfieldd.exe"), stage / "endfieldd.exe")
         if cached_licenses is not None:
             shutil.copytree(cached_licenses, stage / "licenses/dependencies", dirs_exist_ok=True)
             print(f"Reused verified prebuilt desktop client cache: {client_cache}", flush=True)
@@ -827,19 +827,19 @@ def package(executable: Path, *, client_cache: Path | None = None, save_cache: P
             (p.relative_to(stage_resolved).as_posix() for p in release_files),
         )
         out = ROOT / "artifacts"
-        binary_zip = out / f"MaaPetit-v{version}-win-x86_64.zip"
-        source_zip = out / f"MaaPetit-v{version}-source.zip"
+        binary_zip = out / f"Endfield-v{version}-win-x86_64.zip"
+        source_zip = out / f"Endfield-v{version}-source.zip"
         write_zip(binary_zip, release_files, stage)
         write_zip(source_zip, files, ROOT)
         packages = [binary_zip, source_zip]
-        installer_exe = out / f"MaaPetit-v{version}-win-x86_64-setup.exe"
+        installer_exe = out / f"Endfield-v{version}-win-x86_64-setup.exe"
         if compiler is not None:
             packages.append(build_installer(stage, version, installer_exe, makensis_path=compiler))
         else:
             print("Installer skipped (--installer skip or NSIS unavailable); portable and source archives are unchanged.", flush=True)
             # Do not accidentally upload a stale installer from a prior package run.
             installer_exe.unlink(missing_ok=True)
-        checksum_path = out / f"MaaPetit-v{version}-SHA256SUMS.txt"
+        checksum_path = out / f"Endfield-v{version}-SHA256SUMS.txt"
         checksum_path.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in packages), encoding="utf-8")
         print(f"Release package: {binary_zip}\nCorresponding source: {source_zip}\nChecksums: {checksum_path}", flush=True)
     finally:
@@ -857,15 +857,15 @@ def main():
     verify = sub.add_parser("verify-runtime", help="Verify an already prepared runtime")
     verify.add_argument("--output", type=Path, required=True)
     release = sub.add_parser("package", help="Package a newly built executable with a clean runtime")
-    release.add_argument("--executable", type=Path, default=ROOT / "client/src-tauri/target/release/mxu.exe")
+    release.add_argument("--executable", type=Path, default=ROOT / "client/src-tauri/target/release/endfield.exe")
     release.add_argument("--installer", choices=("auto", "required", "skip"), default="auto")
     installer = sub.add_parser("installer", help="Build an NSIS installer from a portable ZIP or clean staged runtime")
     installer.add_argument("--input", type=Path, required=True)
     installer.add_argument("--output", type=Path)
     release.add_argument("--client-cache", type=Path, default=None,
-                         help="Reuse a verified prebuilt client cache directory (mxu.exe + dependency licenses)")
+                         help="Reuse a verified prebuilt client cache directory (endfield.exe + dependency licenses)")
     release.add_argument("--save-client-cache", type=Path, default=None,
-                         help="Save freshly built mxu.exe and dependency licenses to a cache directory")
+                         help="Save freshly built endfield.exe and dependency licenses to a cache directory")
     args = parser.parse_args()
     if args.command == "check":
         files = verify_source()

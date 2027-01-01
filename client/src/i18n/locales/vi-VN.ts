@@ -2581,7 +2581,7 @@ export default {
     linuxIncompleteDescription:
       'Không tìm thấy thư viện MaaFramework (maafw/libMaaFramework.so) trong thư mục ứng dụng. Hãy giải nén lại toàn bộ tệp nén bản phát hành Linux hoặc đặt các thư viện MaaFramework cho Linux vào thư mục maafw rồi thử lại.',
     packageGuideTitle: 'Chọn đúng tệp tải xuống:',
-    packageFullLine: '✅ Gói đầy đủ: MaaPetit-vX.X.X-win-x86_64.zip (dùng tệp này khi cài mới)',
+    packageFullLine: '✅ Gói đầy đủ: Endfield-vX.X.X-win-x86_64.zip (dùng tệp này khi cài mới)',
     packagePatchLine: '❌ Tệp bản vá: *-from-v*.patch.zip (chỉ dành cho trình tự động cập nhật tích hợp)',
     patchOverlayToast:
       'Phát hiện tệp bản vá gia tăng còn sót lại (changes.json). Hãy dùng trình cập nhật tích hợp hoặc giải nén gói đầy đủ để tránh tệp không khớp.',

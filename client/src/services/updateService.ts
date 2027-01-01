@@ -476,7 +476,7 @@ function getArchForDownload(arch: string): string {
 }
 
 /**
- * 构建直接下载链接候选（优先匹配 MaaPetit-v{version}-{os}-{arch}.{ext}，兼容旧格式）
+ * 构建直接下载链接候选（优先匹配 Endfield-v{version}-{os}-{arch}.{ext}，兼容旧格式）
  */
 function buildDirectDownloadCandidates(
   owner: string,
@@ -880,8 +880,8 @@ async function checkGitHubUpdate(
     const hasUpdate = compareVersions(release.tag_name, currentVersion) > 0;
     const version = release.tag_name.replace(/^v/i, '');
     const baseVersion = currentVersion.replace(/^v/i, '');
-    const patch = hasUpdate && asset.name === `MaaPetit-v${version}-win-x86_64.zip`
-      ? release.assets.find((item) => item.name === `MaaPetit-v${version}-from-v${baseVersion}.patch.zip`
+    const patch = hasUpdate && asset.name === `Endfield-v-win-x86_64.zip`
+      ? release.assets.find((item) => item.name === `Endfield-v${version}-from-v${baseVersion}.patch.zip`
         && (asset.size === 0 || (item.size > 0 && item.size < asset.size)))
       : undefined;
     const selected = patch || asset;

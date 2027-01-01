@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MaaPetit",
+  "productName": "Endfield",
   "version": "../package.json",
   "identifier": "org.maapetit.desktop",
   "build": {

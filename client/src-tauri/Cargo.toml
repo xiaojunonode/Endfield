@@ -73,7 +73,7 @@ zip = "7.2.0"
 version = "2.7.1-maapetit.37"
 
 [package]
-name = "mxu"
+name = "endfield"
 version.workspace = true
 description = "MaaPetit desktop client for Petit Planet automation, based on MXU"
 authors = ["MaaPetit contributors"]

@@ -25,7 +25,7 @@ fn local_operator_must_supply_exact_saved_fields_and_can_revoke() {
         .unwrap();
 
     let run = |action: &str, data: &serde_json::Value| {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_maapetitd"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_endfieldd"))
             .arg("--base-dir")
             .arg(root.path())
             .args(["--private-webhook", action])

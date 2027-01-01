@@ -248,28 +248,28 @@ fn quote_windows_arg_handles_trailing_backslash_and_quotes() {
 
 #[test]
 fn autostart_task_name_formatting_and_validation() {
-    assert_eq!(autostart_task_name(None).as_deref(), Ok("MXU"));
-    assert_eq!(autostart_task_name(Some("")).as_deref(), Ok("MXU"));
-    assert_eq!(autostart_task_name(Some("   ")).as_deref(), Ok("MXU"));
+    assert_eq!(autostart_task_name(None).as_deref(), Ok("Endfield"));
+    assert_eq!(autostart_task_name(Some("")).as_deref(), Ok("Endfield"));
+    assert_eq!(autostart_task_name(Some("   ")).as_deref(), Ok("Endfield"));
     assert_eq!(
         autostart_task_name(Some("MaaPetit")).as_deref(),
-        Ok("MXU-MaaPetit")
+        Ok("Endfield-MaaPetit")
     );
     assert_eq!(
         autostart_task_name(Some(" MaaPetit ")).as_deref(),
-        Ok("MXU-MaaPetit")
+        Ok("Endfield-MaaPetit")
     );
     // 合法的带空格、连字符、下划线、版本号点号与中文项目名均应放行
     assert_eq!(
         autostart_task_name(Some("MaaPetit Beta-1.0_rc1")).as_deref(),
-        Ok("MXU-MaaPetit Beta-1.0_rc1")
+        Ok("Endfield-MaaPetit Beta-1.0_rc1")
     );
     assert_eq!(
         autostart_task_name(Some("星布谷地 助手")).as_deref(),
-        Ok("MXU-星布谷地 助手")
+        Ok("Endfield-星布谷地 助手")
     );
 
-    let exact_max_suffix = "a".repeat(MAX_AUTOSTART_TASK_NAME_CHARS - "MXU-".len());
+    let exact_max_suffix = "a".repeat(MAX_AUTOSTART_TASK_NAME_CHARS - "Endfield-".len());
     assert!(autostart_task_name(Some(&exact_max_suffix)).is_ok());
 
     // 拒绝路径分隔符、目录穿越、空字节、控制字符、非法字符与超长后缀
@@ -304,19 +304,19 @@ fn autostart_task_name_formatting_and_validation() {
         );
     }
 
-    let overlong_suffix = "a".repeat(MAX_AUTOSTART_TASK_NAME_CHARS - "MXU-".len() + 1);
+    let overlong_suffix = "a".repeat(MAX_AUTOSTART_TASK_NAME_CHARS - "Endfield-".len() + 1);
     assert!(autostart_task_name(Some(&overlong_suffix)).is_err());
 
     let overlong_spaces = " ".repeat(MAX_AUTOSTART_TASK_NAME_CHARS + 1);
     assert!(autostart_task_name(Some(&overlong_spaces)).is_err());
 
     // 直接校验完整任务名：拒绝空串、纯空白、首尾空白与前导 '-'
-    assert!(validate_autostart_task_name("MXU").is_ok());
+    assert!(validate_autostart_task_name("Endfield").is_ok());
     assert!(validate_autostart_task_name("MaaPetit").is_ok());
-    assert!(validate_autostart_task_name("MXU-MaaPetit Beta").is_ok());
+    assert!(validate_autostart_task_name("Endfield-MaaPetit Beta").is_ok());
     for bad_name in [
-        "", "   ", " MXU", "MXU ", "-flag", r"MXU\sub", "MXU/sub", "MXU..bad", "MXU.", "MXU\0",
-        "MXU\n",
+        "", "   ", " Endfield", "Endfield ", "-flag", r"Endfield\sub", "Endfield/sub", "Endfield..bad", "Endfield.", "Endfield\0",
+        "Endfield\n",
     ] {
         assert!(
             validate_autostart_task_name(bad_name).is_err(),
@@ -371,31 +371,31 @@ fn migrate_legacy_autostart_anti_hijack_rules() {
 
     // Portable instance must NOT migrate if legacy points to healthy other install
     assert!(!should_migrate_legacy_mxu_task(
-        "MXU-MaaPetit",
+        "Endfield-MaaPetit",
         Some(&healthy_other),
         None
     ));
     // Must NOT overwrite healthy target belonging to another install
     assert!(!should_migrate_legacy_mxu_task(
-        "MXU-MaaPetit",
+        "Endfield-MaaPetit",
         Some(&legacy_ours),
         Some(&healthy_other)
     ));
     // Must NOT migrate disabled legacy task
     assert!(!should_migrate_legacy_mxu_task(
-        "MXU-MaaPetit",
+        "Endfield-MaaPetit",
         Some(&disabled_ours),
         None
     ));
     // Should migrate enabled legacy task belonging to current dir when target absent
     assert!(should_migrate_legacy_mxu_task(
-        "MXU-MaaPetit",
+        "Endfield-MaaPetit",
         Some(&legacy_ours),
         None
     ));
     // Should migrate if target is stale/missing on disk
     assert!(should_migrate_legacy_mxu_task(
-        "MXU-MaaPetit",
+        "Endfield-MaaPetit",
         Some(&legacy_ours),
         Some(&stale_missing)
     ));

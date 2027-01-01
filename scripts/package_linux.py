@@ -30,7 +30,7 @@ DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export MAAFW_BINARY_PATH="$DIR/maafw"
 export LD_LIBRARY_PATH="$DIR/maafw${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 cd "$DIR"
-exec "$DIR/MaaPetit" "$@"
+exec "$DIR/Endfield" "$@"
 """
 
 PYTHON_STDLIB_EXCLUDES = {
@@ -256,17 +256,17 @@ def verify_tarball_relocatable(archive_path: Path) -> None:
         dest.mkdir(parents=True, exist_ok=True)
         with tarfile.open(archive_path, "r:gz") as tar:
             tar.extractall(dest, filter="tar")
-        exe = dest / "MaaPetit"
-        launcher = dest / "MaaPetit.sh"
+        exe = dest / "Endfield"
+        launcher = dest / "Endfield.sh"
         for required in (exe, launcher, dest / "interface.json", dest / "maafw/libMaaFramework.so"):
             if not required.exists():
                 raise RuntimeError(f"Tarball missing required entry: {required.name}")
-        if not all(os.access(dest / name, os.X_OK) for name in ("maapetitd", "maapetitd.sh")):
-            raise RuntimeError("Tarball maapetitd missing or not executable")
+        if not all(os.access(dest / name, os.X_OK) for name in ("endfieldd", "endfieldd.sh")):
+            raise RuntimeError("Tarball endfieldd missing or not executable")
         if not os.access(exe, os.X_OK):
-            raise RuntimeError("Tarball MaaPetit binary is not executable")
+            raise RuntimeError("Tarball Endfield binary is not executable")
         if not os.access(launcher, os.X_OK):
-            raise RuntimeError("Tarball MaaPetit.sh launcher is not executable")
+            raise RuntimeError("Tarball Endfield.sh launcher is not executable")
         validate_internal_symlinks(dest / "maafw")
         validate_internal_symlinks(dest / "python")
         verify_linux_runtime(dest, check_agent=False)
@@ -277,7 +277,7 @@ def verify_tarball_relocatable(archive_path: Path) -> None:
             res = subprocess.run([ldd, str(exe)], capture_output=True, text=True, env=env)
             missing = [line.strip() for line in res.stdout.splitlines() if "not found" in line]
             if missing:
-                raise RuntimeError(f"MaaPetit binary has unresolved shared libraries: {missing}")
+                raise RuntimeError(f"Endfield binary has unresolved shared libraries: {missing}")
     print(f"Relocatable tarball smoke test passed: {archive_path.name}", flush=True)
 
 
@@ -330,20 +330,20 @@ def package_linux(
     try:
         stage = prepare_linux_runtime(stage, python_home=python_home, verify=False)
 
-        binary_dst = stage / "MaaPetit"
-        daemon_dst = stage / "maapetitd"
+        binary_dst = stage / "Endfield"
+        daemon_dst = stage / "endfieldd"
         shutil.copy2(executable, binary_dst)
         os.chmod(binary_dst, 0o755)
-        shutil.copy2(executable.with_name("maapetitd"), daemon_dst)
+        shutil.copy2(executable.with_name("endfieldd"), daemon_dst)
         os.chmod(daemon_dst, 0o755)
         # Keep Cargo's debug info for diagnostics. Hash only the final packaged copies.
         subprocess.run([strip, "--strip-debug", binary_dst, daemon_dst], check=True)
 
-        daemon_launcher = stage / "maapetitd.sh"
-        daemon_launcher.write_text(LAUNCHER_SCRIPT.replace('"$DIR/MaaPetit"', '"$DIR/maapetitd"'), encoding="utf-8", newline="\n")
+        daemon_launcher = stage / "endfieldd.sh"
+        daemon_launcher.write_text(LAUNCHER_SCRIPT.replace('"$DIR/Endfield"', '"$DIR/endfieldd"'), encoding="utf-8", newline="\n")
         os.chmod(daemon_launcher, 0o755)
 
-        launcher_dst = stage / "MaaPetit.sh"
+        launcher_dst = stage / "Endfield.sh"
         launcher_dst.write_text(LAUNCHER_SCRIPT, encoding="utf-8", newline="\n")
         os.chmod(launcher_dst, 0o755)
 
@@ -367,7 +367,7 @@ def package_linux(
             (p.relative_to(stage_resolved).as_posix() for p in entries),
         )
         out = (output_dir or (ROOT / "artifacts")).resolve()
-        archive_path = out / f"MaaPetit-v{version}-linux-x86_64.tar.gz"
+        archive_path = out / f"Endfield-v{version}-linux-x86_64.tar.gz"
         write_tar_gz(archive_path, entries, stage)
         verify_tarball_relocatable(archive_path)
 
@@ -391,7 +391,7 @@ def main() -> None:
     prep.add_argument("--clean", action="store_true", help="Replace an existing directory under .build/ or artifacts/")
 
     pkg = sub.add_parser("package", help="Package a built Linux binary into a portable tar.gz")
-    pkg.add_argument("--executable", type=Path, default=ROOT / "client/src-tauri/target/release/mxu")
+    pkg.add_argument("--executable", type=Path, default=ROOT / "client/src-tauri/target/release/endfield")
     pkg.add_argument("--python-home", type=Path, default=None)
     pkg.add_argument("--output-dir", type=Path, default=ROOT / "artifacts")
 

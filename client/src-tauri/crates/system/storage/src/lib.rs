@@ -66,7 +66,7 @@ fn default_app_data_dir() -> Result<PathBuf, String> {
 }
 
 /// 获取应用数据目录
-/// - 若宿主已注入覆盖路径（如 `maapetitd --data-dir`），优先返回覆盖路径
+/// - 若宿主已注入覆盖路径（如 `endfieldd --data-dir`），优先返回覆盖路径
 /// - macOS: ~/Library/Application Support/MXU/
 /// - Windows/Linux: exe 所在目录（保持便携式部署）
 pub fn get_app_data_dir() -> Result<PathBuf, String> {

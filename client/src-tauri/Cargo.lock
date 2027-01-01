@@ -3557,7 +3557,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mxu"
+name = "endfield"
 version = "2.7.1-maapetit.37"
 dependencies = [
  "base64 0.22.1",
