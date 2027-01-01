@@ -89,9 +89,9 @@ pub(super) fn report_startup_error(detail: &str) {
     eprintln!("WebView2 startup failed: {detail}");
     if !maapetit_core::is_autostart() {
         let message = format!(
-            "无法启动 WebView2。请确认数据目录可写，关闭 MaaPetit 后重试。\n\nWebView2 could not start. Check that its data directory is writable, then restart MaaPetit.\n\n{detail}"
+            "无法启动 WebView2。请确认数据目录可写，关闭 Endfield 后重试。\n\nWebView2 could not start. Check that its data directory is writable, then restart Endfield.\n\n{detail}"
         );
-        let _ = HWND::NULL.MessageBox(&message, "MaaPetit", MB::OK | MB::ICONERROR);
+        let _ = HWND::NULL.MessageBox(&message, "Endfield", MB::OK | MB::ICONERROR);
     }
 }
 

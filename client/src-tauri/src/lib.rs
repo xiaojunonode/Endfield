@@ -330,8 +330,8 @@ pub fn run() {
                     if !runtime::is_autostart() {
                         use winsafe::{co::MB, prelude::*, HWND};
                         let _ = HWND::NULL.MessageBox(
-                            "此目录已有 MaaPetit 服务在运行。请先退出 maapetitd 或其他正在使用此目录的实例，再打开桌面端。\n\nAnother MaaPetit host is using this directory. Stop it before opening the desktop app.",
-                            "MaaPetit",
+                            "此目录已有 Endfield 服务在运行。请先退出 maapetitd 或其他正在使用此目录的实例，再打开桌面端。\n\nAnother Endfield host is using this directory. Stop it before opening the desktop app.",
+                            "Endfield",
                             MB::OK | MB::ICONWARNING,
                         );
                     }

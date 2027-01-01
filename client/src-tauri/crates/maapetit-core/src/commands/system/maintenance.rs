@@ -35,7 +35,7 @@ const MAINTENANCE_FLAGS: &[&str] = &[
 #[derive(Debug, Parser)]
 #[command(
     name = "MaaPetit",
-    about = "MaaPetit maintenance CLI (uninstall cleanup & credential management)"
+    about = "Endfield maintenance CLI (uninstall cleanup & credential management)"
 )]
 struct MaintenanceCli {
     /// Clean up autostart Run keys, scheduled tasks, and optionally credentials for an installation directory

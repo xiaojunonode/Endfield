@@ -115,7 +115,7 @@ export function BadPathModal({ show, type }: BadPathModalProps) {
           <p className="text-xs leading-5 text-text-muted">
             {t(
               'badPath.hint',
-              '小提示：建议解压到一个专门的文件夹，比如「D:\\MaaPetit」，别放桌面或者下载文件夹，那样更方便管理。',
+              '小提示：建议解压到一个专门的文件夹，比如「D:\\Endfield」，别放桌面或者下载文件夹，那样更方便管理。',
             )}
           </p>
         ) : null}

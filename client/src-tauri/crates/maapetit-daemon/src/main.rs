@@ -51,7 +51,7 @@ impl From<LogLevel> for log::LevelFilter {
 
 /// `maapetitd` 命令行参数定义。
 #[derive(Parser, Debug)]
-#[command(name = "maapetitd", version, about = "MaaPetit headless daemon")]
+#[command(name = "maapetitd", version, about = "Endfield headless daemon")]
 struct Cli {
     /// Project base directory containing `interface.json`
     #[arg(long, value_name = "PATH")]
@@ -230,7 +230,7 @@ async fn serve_until_shutdown(
         tokio::select! {
             ()=restart=>server.stop().await.map(|()|true).map_err(|e|e.to_string()),
             ()=clock=>Err("Scheduler exited unexpectedly".into()),
-            result=server.serve_terminal(|code|eprintln!("MaaPetit pairing code (10 min): {code}"))=>Err(format!("Web service terminated unexpectedly: {result:?}")),
+            result=server.serve_terminal(|code|eprintln!("Endfield pairing code (10 min): {code}"))=>Err(format!("Web service terminated unexpectedly: {result:?}")),
             ()=wait_for_shutdown_signal()=>server.stop().await.map(|()|false).map_err(|e|e.to_string()),
         }
     }

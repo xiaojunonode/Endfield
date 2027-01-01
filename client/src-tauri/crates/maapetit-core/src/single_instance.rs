@@ -352,7 +352,7 @@ fn directory_scope_hash_with_salt(data_dir: &Path, salt: &str) -> String {
 
 #[cfg(windows)]
 pub fn directory_key(data_dir: &Path) -> String {
-    directory_scope_hash_with_salt(data_dir, "webview2-profile")
+    directory_scope_hash_with_salt(data_dir, "webview2-profile-endfield")
 }
 
 #[cfg(test)]
@@ -649,7 +649,7 @@ mod platform {
     }
 
     fn pipe_name_wide(dir_hash: &str) -> Vec<u16> {
-        encode_wide(format!(r"\\.\pipe\MaaPetit-SI-{dir_hash}"))
+        encode_wide(format!(r"\\.\pipe\Endfield-SI-{dir_hash}"))
     }
 
     fn current_user_sid_string() -> Option<String> {

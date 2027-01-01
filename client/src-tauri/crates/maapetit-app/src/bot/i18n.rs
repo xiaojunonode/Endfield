@@ -67,12 +67,12 @@ impl Lang {
 
     pub fn menu_header(self) -> &'static str {
         self.pick(
-            "MaaPetit 指令：",
-            "MaaPetit 指令：",
-            "MaaPetit commands:",
-            "MaaPetit コマンド：",
-            "MaaPetit 명령:",
-            "Lệnh MaaPetit:",
+            "Endfield 指令：",
+            "Endfield 指令：",
+            "Endfield commands:",
+            "Endfield コマンド：",
+            "Endfield 명령:",
+            "Lệnh Endfield:",
         )
     }
 
@@ -214,12 +214,12 @@ impl Lang {
 
     pub fn status_header(self) -> &'static str {
         self.pick(
-            "MaaPetit 状态：",
-            "MaaPetit 狀態：",
-            "MaaPetit status:",
-            "MaaPetit ステータス：",
-            "MaaPetit 상태:",
-            "Trạng thái MaaPetit:",
+            "Endfield 状态：",
+            "Endfield 狀態：",
+            "Endfield status:",
+            "Endfield ステータス：",
+            "Endfield 상태:",
+            "Trạng thái Endfield:",
         )
     }
 
@@ -284,12 +284,12 @@ impl Lang {
 
     pub fn no_instances(self) -> &'static str {
         self.pick(
-            "MaaPetit 配置里没有实例",
-            "MaaPetit 設定裡沒有執行個體",
-            "No instances in the MaaPetit configuration",
-            "MaaPetit の設定に自動フローがありません",
-            "MaaPetit 설정에 인스턴스가 없습니다",
-            "Không có luồng tự động nào trong cấu hình MaaPetit",
+            "Endfield 配置里没有实例",
+            "Endfield 設定裡沒有執行個體",
+            "No instances in the Endfield configuration",
+            "Endfield の設定に自動フローがありません",
+            "Endfield 설정에 인스턴스가 없습니다",
+            "Không có luồng tự động nào trong cấu hình Endfield",
         )
     }
 
@@ -351,22 +351,22 @@ impl Lang {
     pub fn start_permission(self, name: &str) -> String {
         match self {
             Self::ZhCn => {
-                format!("⚠️ 启动失败：{name} 需要管理员权限，请以管理员身份运行 MaaPetit 后再试。")
+                format!("⚠️ 启动失败：{name} 需要管理员权限，请以管理员身份运行 Endfield 后再试。")
             }
             Self::ZhTw => {
-                format!("⚠️ 啟動失敗：{name} 需要管理員權限，請以管理員身分執行 MaaPetit 後再試。")
+                format!("⚠️ 啟動失敗：{name} 需要管理員權限，請以管理員身分執行 Endfield 後再試。")
             }
             Self::En => format!(
-                "⚠️ Start failed: {name} requires administrator privileges. Run MaaPetit as administrator and try again."
+                "⚠️ Start failed: {name} requires administrator privileges. Run Endfield as administrator and try again."
             ),
             Self::Ja => format!(
-                "⚠️ 起動に失敗しました：{name} には管理者権限が必要です。MaaPetit を管理者として実行してから再試行してください。"
+                "⚠️ 起動に失敗しました：{name} には管理者権限が必要です。Endfield を管理者として実行してから再試行してください。"
             ),
             Self::Ko => format!(
-                "⚠️ 시작 실패: {name}에는 관리자 권한이 필요합니다. MaaPetit을 관리자 권한으로 실행한 후 다시 시도하세요."
+                "⚠️ 시작 실패: {name}에는 관리자 권한이 필요합니다. Endfield을 관리자 권한으로 실행한 후 다시 시도하세요."
             ),
             Self::Vi => format!(
-                "⚠️ Không thể bắt đầu: {name} cần quyền quản trị. Hãy chạy MaaPetit bằng quyền quản trị rồi thử lại."
+                "⚠️ Không thể bắt đầu: {name} cần quyền quản trị. Hãy chạy Endfield bằng quyền quản trị rồi thử lại."
             ),
         }
     }
@@ -439,12 +439,12 @@ impl Lang {
 
     pub fn control_disabled(self) -> &'static str {
         match self {
-            Self::ZhCn => "远程启停控制未开启\n请在 MaaPetit 设置 → 通知设置 中开启「允许 Bot 远程启停」后再试。",
-            Self::ZhTw => "遠端啟停控制未開啟\n請在 MaaPetit 設定 → 通知設定 中開啟「允許 Bot 遠端啟停」後再試。",
-            Self::En => "Remote start/stop control is off\nEnable \"Allow Bot remote start/stop\" in MaaPetit Settings → Notifications and try again.",
-            Self::Ja => "リモート開始/停止制御は無効です\nMaaPetit の設定 → 通知設定 で「Bot のリモート開始/停止を許可」を有効にしてから再試行してください。",
-            Self::Ko => "원격 시작/중지 제어가 꺼져 있습니다\nMaaPetit 설정 → 알림 설정에서 「Bot 원격 시작/중지 허용」을 켠 후 다시 시도하세요.",
-            Self::Vi => "Điều khiển bắt đầu/dừng từ xa đang tắt\nHãy bật \"Cho phép Bot bắt đầu/dừng từ xa\" trong MaaPetit Cài đặt → Thông báo rồi thử lại.",
+            Self::ZhCn => "远程启停控制未开启\n请在 Endfield 设置 → 通知设置 中开启「允许 Bot 远程启停」后再试。",
+            Self::ZhTw => "遠端啟停控制未開啟\n請在 Endfield 設定 → 通知設定 中開啟「允許 Bot 遠端啟停」後再試。",
+            Self::En => "Remote start/stop control is off\nEnable \"Allow Bot remote start/stop\" in Endfield Settings → Notifications and try again.",
+            Self::Ja => "リモート開始/停止制御は無効です\nEndfield の設定 → 通知設定 で「Bot のリモート開始/停止を許可」を有効にしてから再試行してください。",
+            Self::Ko => "원격 시작/중지 제어가 꺼져 있습니다\nEndfield 설정 → 알림 설정에서 「Bot 원격 시작/중지 허용」을 켠 후 다시 시도하세요.",
+            Self::Vi => "Điều khiển bắt đầu/dừng từ xa đang tắt\nHãy bật \"Cho phép Bot bắt đầu/dừng từ xa\" trong Endfield Cài đặt → Thông báo rồi thử lại.",
         }
     }
 
@@ -537,23 +537,23 @@ impl Lang {
 
     pub fn start_failed_unavailable(self) -> &'static str {
         self.pick(
-            "⚠️ 启动失败：桌面端尚未就绪，请确认 MaaPetit 正常运行。",
-            "⚠️ 啟動失敗：桌面端尚未就緒，請確認 MaaPetit 正常執行。",
-            "⚠️ Start failed: the desktop app is not ready. Make sure MaaPetit is running normally.",
-            "⚠️ 起動に失敗しました：デスクトップ側の準備ができていません。MaaPetit が正常に動作しているか確認してください。",
-            "⚠️ 시작 실패: 데스크톱 앱이 준비되지 않았습니다. MaaPetit이 정상 실행 중인지 확인하세요.",
-            "⚠️ Không thể bắt đầu: ứng dụng máy tính chưa sẵn sàng. Hãy kiểm tra MaaPetit đang chạy bình thường.",
+            "⚠️ 启动失败：桌面端尚未就绪，请确认 Endfield 正常运行。",
+            "⚠️ 啟動失敗：桌面端尚未就緒，請確認 Endfield 正常執行。",
+            "⚠️ Start failed: the desktop app is not ready. Make sure Endfield is running normally.",
+            "⚠️ 起動に失敗しました：デスクトップ側の準備ができていません。Endfield が正常に動作しているか確認してください。",
+            "⚠️ 시작 실패: 데스크톱 앱이 준비되지 않았습니다. Endfield이 정상 실행 중인지 확인하세요.",
+            "⚠️ Không thể bắt đầu: ứng dụng máy tính chưa sẵn sàng. Hãy kiểm tra Endfield đang chạy bình thường.",
         )
     }
 
     pub fn start_failed_generic(self, name: &str) -> String {
         match self {
-            Self::ZhCn => format!("❌ 启动失败：{name}，请查看 MaaPetit 日志。"),
-            Self::ZhTw => format!("❌ 啟動失敗：{name}，請查看 MaaPetit 日誌。"),
-            Self::En => format!("❌ Start failed: {name}. Check the MaaPetit logs."),
-            Self::Ja => format!("❌ 起動に失敗しました：{name}。MaaPetit のログを確認してください。"),
-            Self::Ko => format!("❌ 시작 실패: {name}. MaaPetit 로그를 확인하세요."),
-            Self::Vi => format!("❌ Không thể bắt đầu: {name}. Hãy xem nhật ký MaaPetit."),
+            Self::ZhCn => format!("❌ 启动失败：{name}，请查看 Endfield 日志。"),
+            Self::ZhTw => format!("❌ 啟動失敗：{name}，請查看 Endfield 日誌。"),
+            Self::En => format!("❌ Start failed: {name}. Check the Endfield logs."),
+            Self::Ja => format!("❌ 起動に失敗しました：{name}。Endfield のログを確認してください。"),
+            Self::Ko => format!("❌ 시작 실패: {name}. Endfield 로그를 확인하세요."),
+            Self::Vi => format!("❌ Không thể bắt đầu: {name}. Hãy xem nhật ký Endfield."),
         }
     }
 
@@ -592,12 +592,12 @@ impl Lang {
 
     pub fn start_timeout(self, name: &str) -> String {
         match self {
-            Self::ZhCn => format!("⏱️ 启动请求超时：{name} 未收到桌面端结果，请确认 MaaPetit 界面正常运行后重试。"),
-            Self::ZhTw => format!("⏱️ 啟動請求逾時：{name} 未收到桌面端結果，請確認 MaaPetit 介面正常執行後重試。"),
-            Self::En => format!("⏱️ Start request timed out: no desktop result for {name}. Make sure the MaaPetit UI is running normally, then retry."),
-            Self::Ja => format!("⏱️ 起動リクエストがタイムアウトしました：{name} の結果がデスクトップ側から届きません。MaaPetit の画面が正常に動作しているか確認して再試行してください。"),
-            Self::Ko => format!("⏱️ 시작 요청 시간 초과: {name}의 데스크톱 결과를 받지 못했습니다. MaaPetit 화면이 정상 실행 중인지 확인한 후 다시 시도하세요."),
-            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn: chưa nhận được kết quả từ máy tính cho {name}. Hãy kiểm tra giao diện MaaPetit đang chạy bình thường rồi thử lại."),
+            Self::ZhCn => format!("⏱️ 启动请求超时：{name} 未收到桌面端结果，请确认 Endfield 界面正常运行后重试。"),
+            Self::ZhTw => format!("⏱️ 啟動請求逾時：{name} 未收到桌面端結果，請確認 Endfield 介面正常執行後重試。"),
+            Self::En => format!("⏱️ Start request timed out: no desktop result for {name}. Make sure the Endfield UI is running normally, then retry."),
+            Self::Ja => format!("⏱️ 起動リクエストがタイムアウトしました：{name} の結果がデスクトップ側から届きません。Endfield の画面が正常に動作しているか確認して再試行してください。"),
+            Self::Ko => format!("⏱️ 시작 요청 시간 초과: {name}의 데스크톱 결과를 받지 못했습니다. Endfield 화면이 정상 실행 중인지 확인한 후 다시 시도하세요."),
+            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn: chưa nhận được kết quả từ máy tính cho {name}. Hãy kiểm tra giao diện Endfield đang chạy bình thường rồi thử lại."),
         }
     }
 
@@ -614,12 +614,12 @@ impl Lang {
 
     pub fn start_timeout_running(self, name: &str) -> String {
         match self {
-            Self::ZhCn => format!("⏱️ 启动请求超时，但检测到自动流已在运行：{name}。请检查 MaaPetit 界面状态。"),
-            Self::ZhTw => format!("⏱️ 啟動請求逾時，但偵測到自動流已在執行：{name}。請檢查 MaaPetit 介面狀態。"),
-            Self::En => format!("⏱️ Start request timed out, but auto-flow {name} is already running. Check the MaaPetit UI state."),
-            Self::Ja => format!("⏱️ 起動リクエストはタイムアウトしましたが、自動フロー {name} はすでに実行中です。MaaPetit の画面状態を確認してください。"),
-            Self::Ko => format!("⏱️ 시작 요청 시간 초과: 자동 흐름 {name}이(가) 이미 실행 중입니다. MaaPetit 화면 상태를 확인하세요."),
-            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn, nhưng luồng tự động {name} đang chạy. Hãy kiểm tra trạng thái giao diện MaaPetit."),
+            Self::ZhCn => format!("⏱️ 启动请求超时，但检测到自动流已在运行：{name}。请检查 Endfield 界面状态。"),
+            Self::ZhTw => format!("⏱️ 啟動請求逾時，但偵測到自動流已在執行：{name}。請檢查 Endfield 介面狀態。"),
+            Self::En => format!("⏱️ Start request timed out, but auto-flow {name} is already running. Check the Endfield UI state."),
+            Self::Ja => format!("⏱️ 起動リクエストはタイムアウトしましたが、自動フロー {name} はすでに実行中です。Endfield の画面状態を確認してください。"),
+            Self::Ko => format!("⏱️ 시작 요청 시간 초과: 자동 흐름 {name}이(가) 이미 실행 중입니다. Endfield 화면 상태를 확인하세요."),
+            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn, nhưng luồng tự động {name} đang chạy. Hãy kiểm tra trạng thái giao diện Endfield."),
         }
     }
 
@@ -760,7 +760,7 @@ mod tests {
         assert!(Lang::Ja.unknown_command().contains("/メニュー"));
         assert!(Lang::ZhTw.stop_sent("甲").contains("已傳送停止"));
         assert!(Lang::Ko.menu_header().contains("명령"));
-        assert!(Lang::Vi.start_failed_unavailable().contains("MaaPetit"));
+        assert!(Lang::Vi.start_failed_unavailable().contains("Endfield"));
         assert!(Lang::ZhCn.start_result("甲", "failed", Some("permission")).contains("管理员权限"));
         assert!(Lang::En.start_result("甲", "cancelled", None).contains("cancelled"));
         assert!(Lang::Ja.start_result("甲", "failed", Some("preflight")).contains("起動前チェック"));

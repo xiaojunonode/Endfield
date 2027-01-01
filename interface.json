@@ -8,15 +8,13 @@
     "ko_kr": "resource/i18n/ko_kr.json",
     "vi_vn": "resource/i18n/vi_vn.json"
   },
-  "name": "MaaPetit",
-  "label": "MaaPetit",
+  "name": "Endfield",
+  "label": "Endfield",
   "version": "0.3.0-beta.6",
   "welcome": "$interface.welcome",
   "description": "$interface.description",
   "contact": "$interface.contact",
   "license": "AGPL-3.0-only AND LGPL-3.0-only AND Apache-2.0 AND MIT",
-  "github": "https://github.com/architect9331/MaaPetit",
-  "mirrorchyan_rid": "MaaPetit",
   "mirrorchyan_multiplatform": true,
   "telemetry": {
     "sentry": {
